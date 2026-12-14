@@ -1,0 +1,15 @@
+{{- /* A post's author: dict id, name, url, image, bio (or empty). front matter
+       author: an id from blog.yaml authors, or a plain name. */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- $id := .Params.author | default $c.defaultAuthor -}}
+{{- $out := dict -}}
+{{- with $id -}}
+  {{- $out = dict "id" . "name" . -}}
+  {{- range $c.authors -}}
+    {{- if eq .id $id -}}
+      {{- $out = dict "id" .id "name" (.name | default .id) "url" (partial "blog/t.html" (dict "v" .url))
+            "image" .image "bio" (partial "blog/t.html" (dict "v" .bio)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

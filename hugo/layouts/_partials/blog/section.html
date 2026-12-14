@@ -1,0 +1,3 @@
+{{- /* The blog section page in the current language (or nil). */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- return site.GetPage (printf "/%s" $c.section) -}}

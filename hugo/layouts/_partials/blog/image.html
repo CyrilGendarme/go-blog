@@ -1,0 +1,24 @@
+{{- /* A post's main image: dict src, width, height (or empty). front matter image:
+       a page resource (bundle), an asset, a site path or an HTTPS URL. Resources
+       are cropped to blog.yaml image.width × image.height. */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- $out := dict -}}
+{{- with .Params.image -}}
+  {{- $res := $.Resources.GetMatch . | default (resources.Get .) -}}
+  {{- if and $res (eq $res.ResourceType "image") (ne $res.MediaType.SubType "svg") -}}
+    {{- $img := $res.Fill (printf "%dx%d" (int $c.image.width) (int $c.image.height)) -}}
+    {{- $out = dict "src" $img.RelPermalink "permalink" $img.Permalink "width" $img.Width "height" $img.Height -}}
+  {{- else -}}
+    {{- $abs := . -}}{{ $w := $c.image.width }}{{ $h := $c.image.height -}}
+    {{- if hasPrefix . "/" -}}
+      {{- $abs = absURL (strings.TrimPrefix "/" .) -}}
+      {{- /* real size of an image in the site's static/ (uploads from the API) */ -}}
+      {{- $file := printf "static%s" . -}}
+      {{- if and (fileExists $file) (not (strings.HasSuffix (lower .) ".svg")) -}}
+        {{- with try (images.Config $file) }}{{ with .Value }}{{ $w = .Width }}{{ $h = .Height }}{{ end }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $out = dict "src" . "permalink" $abs "width" $w "height" $h -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

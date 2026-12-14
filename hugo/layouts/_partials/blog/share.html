@@ -1,0 +1,23 @@
+{{- /* Share links (blog.yaml share: facebook x linkedin whatsapp bluesky email copy). No tracking script. */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- if $c.show.share -}}
+{{- $u := .Permalink | urlquery -}}{{ $t := .Title | urlquery | replaceRE `\+` "%20" -}}
+{{- $links := dict
+    "facebook" (printf "https://www.facebook.com/sharer/sharer.php?u=%s" $u)
+    "x"        (printf "https://x.com/intent/post?url=%s&text=%s" $u $t)
+    "linkedin" (printf "https://www.linkedin.com/sharing/share-offsite/?url=%s" $u)
+    "whatsapp" (printf "https://wa.me/?text=%s%%20%s" $t $u)
+    "bluesky"  (printf "https://bsky.app/intent/compose?text=%s%%20%s" $t $u)
+    "telegram" (printf "https://t.me/share/url?url=%s&text=%s" $u $t)
+    "reddit"   (printf "https://www.reddit.com/submit?url=%s&title=%s" $u $t)
+    "email"    (printf "mailto:?subject=%s&body=%s" $t $u) -}}
+{{- $names := dict "facebook" "Facebook" "x" "X" "linkedin" "LinkedIn" "whatsapp" "WhatsApp" "bluesky" "Bluesky" "telegram" "Telegram" "reddit" "Reddit" "email" (T "blog_share_email") -}}
+<div class="blog-share"><span class="blog-share__label">{{ T "blog_share" }}</span>
+<ul>
+{{- $page := . -}}
+{{- range $name := $c.share -}}
+  {{- if eq $name "copy" }}<li><button type="button" class="blog-share__link blog-share__copy" data-blog-copy="{{ $page.Permalink }}" data-blog-copied="{{ T "blog_link_copied" }}">{{ T "blog_copy_link" }}</button></li>
+  {{- else }}{{ with index $links $name }}<li><a class="blog-share__link blog-share__{{ $name }}" href="{{ . | safeURL }}" target="_blank" rel="noopener nofollow">{{ index $names $name }}</a></li>{{ end }}{{ end -}}
+{{- end -}}
+</ul></div>
+{{- end -}}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+  <meta property="og:title" content="{{ .Title }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
+  {{ partial "blog/head.html" . }}
+  {{ $css := resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <nav>{{ with partial "blog/section.html" . }}<a href="{{ .RelPermalink }}">{{ partial "blog/title.html" . }}</a>{{ end }}</nav>
+    <div>{{ range .Translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}">{{ .Language.Lang | upper }}</a> {{ end }}</div>
+  </header>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer class="site-footer"><small>© {{ now.Year }} {{ site.Title }}</small></footer>
+  {{ partial "blog/script.html" . }}
+</body>
+</html>

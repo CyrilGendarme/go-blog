@@ -1,0 +1,2 @@
+{{- /* The category ids of a post: blogCategories, or categories (older posts). */ -}}
+{{- return (.Params.blogCategories | default .Params.categories | default slice) -}}

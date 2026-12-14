@@ -1,0 +1,8 @@
+{{- /* Category links of a post: (partial "blog/categories.html" (dict "page" . "class" "…")) */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- if $c.show.categories -}}
+{{- $ids := partial "blog/post-categories.html" .page -}}
+{{- with $ids }}<ul class="blog-cats {{ $.class }}">
+  {{- range . }}{{ with partial "blog/category.html" . }}<li><a class="blog-cat" href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end -}}
+</ul>{{ end -}}
+{{- end -}}

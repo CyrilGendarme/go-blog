@@ -1,0 +1,5 @@
+{{- /* Table of contents, when blog.yaml show.toc or the post's toc: true (and it has headings). */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- if and (.Params.toc | default $c.show.toc) (ne .Params.toc false) (gt (len .Fragments.Headings) 0) -}}
+<details class="blog-toc" open><summary>{{ T "blog_toc" }}</summary>{{ .TableOfContents }}</details>
+{{- end -}}

@@ -1,0 +1,39 @@
+# go-blog settings. Text values: a string, or one per language {fr: …, en: …}.
+section: blog                 # content/<lang>/blog/
+slug: {fr: blog, en: blog}    # URL of the blog in each language (default: section)
+title: {fr: Le carnet, en: The notebook}
+description:
+  fr: Nouvelles de l’atelier, coulisses et conseils.
+  en: News from the workshop, behind the scenes and tips.
+perPage: 6
+categoryBase: ""              # "" → /fr/blog/<category>/ ; "category" → /fr/blog/category/<category>/
+categories:
+  - id: atelier
+    title: {fr: L’atelier, en: The workshop}
+    slug: {fr: atelier, en: workshop}
+    description: {fr: Ce qui se passe à l’atelier., en: What happens in the workshop.}
+  - id: conseils
+    title: {fr: Conseils, en: Tips}
+    slug: {fr: conseils, en: tips}
+  - id: evenements
+    title: {fr: Événements, en: Events}
+    slug: {fr: evenements, en: events}
+authors:
+  - id: cyril
+    name: Cyril
+    bio: {fr: Fondateur de l’atelier., en: Founder of the workshop.}
+defaultAuthor: cyril
+show:
+  related: 3
+  toc: true
+share: [facebook, x, linkedin, whatsapp, email, copy]
+publisher:
+  name: Carnet Exemple
+# Rules for the posting API (Go)
+api:
+  requireCategory: true
+  requireImage: false
+  requireDescription: false
+  allowShortcodes: false
+  defaultDraft: false
+  uploadsDir: uploads/blog

@@ -1,0 +1,35 @@
+# go-blog Hugo module. In the site's hugo.toml:
+#
+#   [module]
+#     # local development; paths are relative to the site's themes/ folder
+#     replacements = "github.com/CyrilGendarme/go-blog/hugo -> ../../../ProjetsIT/go-blog/hugo"
+#     [[module.imports]]
+#       path = "github.com/CyrilGendarme/go-blog/hugo"
+#   [outputs]
+#     home = ["HTML", "RSS", "BlogMeta"]   # BlogMeta = blog.json, read by the Go API
+#
+# and the blog settings in data/blog.yaml (or blog.yaml at the site root mounted
+# as data/blog.yaml). See README.md.
+
+[module]
+  [module.hugoVersion]
+    min = "0.153.0"
+    extended = false
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+
+[outputFormats.BlogMeta]
+  mediaType = "application/json"
+  baseName = "blog"
+  isPlainText = true
+  notAlternative = true

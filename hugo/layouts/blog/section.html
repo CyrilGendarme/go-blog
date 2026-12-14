@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="blog blog-index">
+  <header class="blog-header">
+    <h1 class="blog-header__title">{{ partial "blog/title.html" . }}</h1>
+    {{- with .Content }}<div class="blog-header__intro">{{ . }}</div>
+    {{- else }}{{ $c := partialCached "blog/config.html" "c" }}{{ with partial "blog/t.html" (dict "v" $c.description) }}<p class="blog-header__intro">{{ . }}</p>{{ end }}{{ end }}
+  </header>
+  {{ partial "blog/category-nav.html" . }}
+  {{ partial "blog/post-list.html" (dict "context" . "pages" (partial "blog/posts.html" dict)) }}
+</div>
+{{ end }}

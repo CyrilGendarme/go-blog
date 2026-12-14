@@ -1,0 +1,9 @@
+{{- /* Localized value from blog.yaml: (partial "blog/t.html" (dict "v" $value "lang" "fr")).
+       A string is returned as is; a map is read for lang (default: current), then en, then any. */ -}}
+{{- $v := .v -}}{{- $lang := .lang | default site.Language.Lang -}}
+{{- if reflect.IsMap $v -}}
+  {{- $out := index $v $lang | default (index $v "en") -}}
+  {{- if not $out }}{{ range $k, $x := $v }}{{ if not $out }}{{ $out = $x }}{{ end }}{{ end }}{{ end -}}
+  {{- $v = $out -}}
+{{- end -}}
+{{- return ($v | default "") -}}

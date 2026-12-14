@@ -1,0 +1,9 @@
+{{- /* About the author, under a post (only for authors declared with a bio). */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- if $c.show.author }}{{ with partial "blog/author.html" . }}{{ if .bio -}}
+<aside class="blog-author">
+  {{ with .image }}<img class="blog-author__image" src="{{ . }}" alt="" width="64" height="64" loading="lazy">{{ end }}
+  <div><p class="blog-author__name">{{ with .url }}<a href="{{ . }}" rel="author">{{ end }}{{ .name }}{{ if .url }}</a>{{ end }}</p>
+  <p class="blog-author__bio">{{ .bio | markdownify }}</p></div>
+</aside>
+{{- end }}{{ end }}{{ end -}}

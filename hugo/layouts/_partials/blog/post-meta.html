@@ -1,0 +1,17 @@
+{{- /* Date, update, author, reading time: (partial "blog/post-meta.html" (dict "page" . "short" true)) */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}{{ $s := $c.show -}}
+{{- $p := .page -}}
+{{- $items := slice -}}
+{{- if $s.date -}}
+  {{- $items = $items | append (printf `<time class="blog-meta__date" datetime="%s">%s</time>` ($p.Date.Format "2006-01-02T15:04:05Z07:00") ($p.Date | time.Format $c.dateFormat)) -}}
+{{- end -}}
+{{- if and $s.updated (not .short) (gt $p.Lastmod.Unix (add $p.Date.Unix 86400)) -}}
+  {{- $items = $items | append (printf `<span class="blog-meta__updated">%s <time datetime="%s">%s</time></span>` (T "blog_updated") ($p.Lastmod.Format "2006-01-02T15:04:05Z07:00") ($p.Lastmod | time.Format $c.dateFormat)) -}}
+{{- end -}}
+{{- if $s.author -}}{{ with partial "blog/author.html" $p -}}
+  {{- $items = $items | append (printf `<span class="blog-meta__author">%s %s</span>` (T "blog_by") (.name | htmlEscape)) -}}
+{{- end }}{{ end -}}
+{{- if $s.readingTime -}}
+  {{- $items = $items | append (printf `<span class="blog-meta__reading">%s</span>` (T "blog_min_read" $p.ReadingTime)) -}}
+{{- end -}}
+{{- with $items }}<p class="blog-meta">{{ delimit . `<span class="blog-meta__sep" aria-hidden="true"> · </span>` | safeHTML }}</p>{{ end -}}

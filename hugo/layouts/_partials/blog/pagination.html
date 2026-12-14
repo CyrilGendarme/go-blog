@@ -1,0 +1,10 @@
+{{- /* Pager links: (partial "blog/pagination.html" $pager) */ -}}
+{{- if gt .TotalPages 1 -}}
+<nav class="blog-pager" aria-label="{{ T "blog_pages" }}">
+  {{ with .Prev }}<a class="blog-pager__prev" href="{{ .URL }}" rel="prev">{{ T "blog_newer" }}</a>{{ end }}
+  <ul>
+  {{- range .Pagers }}<li>{{ if eq .PageNumber $.PageNumber }}<span aria-current="page">{{ .PageNumber }}</span>{{ else }}<a href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}</li>{{ end -}}
+  </ul>
+  {{ with .Next }}<a class="blog-pager__next" href="{{ .URL }}" rel="next">{{ T "blog_older" }}</a>{{ end }}
+</nav>
+{{- end -}}

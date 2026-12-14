@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{- $id := .Params.blogCategory }}
+<div class="blog blog-index blog-category blog-category--{{ $id }}">
+  {{ partial "blog/breadcrumbs.html" . }}
+  <header class="blog-header">
+    {{ with .Params.image }}<img class="blog-header__image" src="{{ . }}" alt="" width="1200" height="400">{{ end }}
+    <h1 class="blog-header__title">{{ .Title }}</h1>
+    {{ with .Params.description }}<div class="blog-header__intro">{{ . | markdownify }}</div>{{ end }}
+  </header>
+  {{ partial "blog/category-nav.html" . }}
+  {{ partial "blog/post-list.html" (dict "context" . "pages" (partial "blog/posts.html" (dict "category" $id))) }}
+</div>
+{{ end }}

@@ -1,0 +1,12 @@
+{{- /* Older / newer post links. */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- if $c.show.prevNext -}}
+{{- $all := partial "blog/posts.html" dict -}}
+{{- $newer := $all.Prev . }}{{ $older := $all.Next . -}}
+{{- if or $newer $older -}}
+<nav class="blog-prevnext" aria-label="{{ T "blog_more_posts" }}">
+  {{ with $older }}<a class="blog-prevnext__older" href="{{ .RelPermalink }}" rel="prev"><span>{{ T "blog_older_post" }}</span> {{ .Title }}</a>{{ end }}
+  {{ with $newer }}<a class="blog-prevnext__newer" href="{{ .RelPermalink }}" rel="next"><span>{{ T "blog_newer_post" }}</span> {{ .Title }}</a>{{ end }}
+</nav>
+{{- end -}}
+{{- end -}}

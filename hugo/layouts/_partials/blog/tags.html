@@ -1,0 +1,6 @@
+{{- /* Tags of a post; linked when the site has a "tags" taxonomy page for them. */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- if $c.show.tags }}{{ with .Params.tags -}}
+<div class="blog-tags"><span class="blog-tags__label">{{ T "blog_tags" }}</span>
+<ul>{{ range . }}<li>{{ with site.GetPage (printf "/tags/%s" (. | urlize)) }}<a class="blog-tag" href="{{ .RelPermalink }}" rel="tag">#{{ .Title }}</a>{{ else }}<span class="blog-tag">#{{ . }}</span>{{ end }}</li>{{ end }}</ul></div>
+{{- end }}{{ end -}}

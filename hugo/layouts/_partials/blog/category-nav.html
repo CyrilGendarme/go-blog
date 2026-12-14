@@ -1,0 +1,12 @@
+{{- /* Links to the blog and its categories; the current one is marked.
+       (partial "blog/category-nav.html" .) */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- $cur := . -}}
+{{- with $c.categories -}}
+<nav class="blog-catnav" aria-label="{{ T "blog_categories" }}"><ul>
+  {{- with partial "blog/section.html" $cur }}<li><a href="{{ .RelPermalink }}"{{ if eq $cur.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ T "blog_all_posts" }}</a></li>{{ end -}}
+  {{- range . }}{{ if not .parent }}{{ with partial "blog/category.html" .id }}
+  <li><a href="{{ .RelPermalink }}"{{ if eq $cur.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+  {{- end }}{{ end }}{{ end -}}
+</ul></nav>
+{{- end -}}

@@ -1,0 +1,14 @@
+{{- /* Home › Blog › Category › Post */ -}}
+{{- $crumbs := slice (dict "title" (T "blog_home") "url" site.Home.RelPermalink) -}}
+{{- $blog := partial "blog/section.html" . -}}
+{{- with $blog }}{{ if ne .RelPermalink $.RelPermalink }}{{ $crumbs = $crumbs | append (dict "title" (partial "blog/title.html" .) "url" .RelPermalink) }}{{ end }}{{ end -}}
+{{- with .Params.blogCategory -}}
+  {{- $c := partialCached "blog/config.html" "c" -}}
+  {{- range $c.categories }}{{ if and (eq .id $.Params.blogCategory) .parent }}{{ with partial "blog/category.html" .parent }}{{ $crumbs = $crumbs | append (dict "title" .Title "url" .RelPermalink) }}{{ end }}{{ end }}{{ end -}}
+{{- else -}}
+  {{- with index (partial "blog/post-categories.html" .) 0 }}{{ with partial "blog/category.html" . }}{{ $crumbs = $crumbs | append (dict "title" .Title "url" .RelPermalink) }}{{ end }}{{ end -}}
+{{- end -}}
+<nav class="blog-crumbs" aria-label="{{ T "blog_breadcrumbs" }}"><ol>
+  {{- range $crumbs }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end -}}
+  <li aria-current="page">{{ .Title }}</li>
+</ol></nav>

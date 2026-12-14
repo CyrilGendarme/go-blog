@@ -1,0 +1,25 @@
+{{- /* schema.org data for a page: BlogPosting (post), Blog (blog home), CollectionPage
+       (category), else nothing. Returns a dict to put in the page's JSON-LD @graph. */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- $out := dict -}}
+{{- $blog := partial "blog/section.html" . -}}
+{{- if and (eq .Kind "page") $blog (eq .Section $blog.Section) -}}
+  {{- $o := dict "@type" "BlogPosting" "@id" (printf "%s#article" .Permalink) "headline" (.Title | truncate 110 "")
+        "url" .Permalink "mainEntityOfPage" .Permalink "inLanguage" site.Language.Lang
+        "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+        "description" (.Description | default .Summary | plainify | htmlUnescape | truncate 300) "wordCount" .WordCount -}}
+  {{- with partial "blog/image.html" . }}{{ $o = merge $o (dict "image" (dict "@type" "ImageObject" "url" .permalink "width" .width "height" .height)) }}{{ end -}}
+  {{- with partial "blog/author.html" . }}{{ $a := dict "@type" "Person" "name" .name }}{{ with .url }}{{ $a = merge $a (dict "url" .) }}{{ end }}{{ $o = merge $o (dict "author" $a) }}{{ end -}}
+  {{- $pub := dict "@type" "Organization" "name" ($c.publisher.name | default site.Title) "url" site.Home.Permalink -}}
+  {{- with $c.publisher.logo }}{{ $pub = merge $pub (dict "logo" (dict "@type" "ImageObject" "url" (absURL .))) }}{{ end -}}
+  {{- $o = merge $o (dict "publisher" $pub) -}}
+  {{- $cats := slice }}{{ range partial "blog/post-categories.html" . }}{{ with partial "blog/category.html" . }}{{ $cats = $cats | append .Title }}{{ end }}{{ end -}}
+  {{- with $cats }}{{ $o = merge $o (dict "articleSection" .) }}{{ end -}}
+  {{- with .Params.tags }}{{ $o = merge $o (dict "keywords" (delimit . ", ")) }}{{ end -}}
+  {{- $out = $o -}}
+{{- else if and $blog (eq .RelPermalink $blog.RelPermalink) -}}
+  {{- $out = dict "@type" "Blog" "@id" (printf "%s#blog" .Permalink) "name" (partial "blog/title.html" .) "url" .Permalink "inLanguage" site.Language.Lang -}}
+{{- else if .Params.blogCategory -}}
+  {{- $out = dict "@type" "CollectionPage" "name" .Title "url" .Permalink "inLanguage" site.Language.Lang -}}
+{{- end -}}
+{{- return $out -}}

@@ -1,0 +1,17 @@
+{{- /* Related posts: same category first, then the latest. */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- $n := int ($c.show.related | default 0) -}}
+{{- if gt $n 0 -}}
+  {{- $list := slice -}}
+  {{- range partial "blog/post-categories.html" . -}}
+    {{- $list = $list | union (partial "blog/posts.html" (dict "category" . "exclude" $)) -}}
+  {{- end -}}
+  {{- $list = $list.ByDate.Reverse -}}
+  {{- if lt (len $list) $n }}{{ $list = $list | union (partial "blog/posts.html" (dict "exclude" $)) }}{{ end -}}
+  {{- with first $n $list -}}
+  <section class="blog-related" aria-labelledby="blog-related-title">
+    <h2 id="blog-related-title" class="blog-related__title">{{ T "blog_related" }}</h2>
+    <div class="blog-grid blog-grid--small">{{ range . }}{{ partial "blog/post-card.html" . }}{{ end }}</div>
+  </section>
+  {{- end -}}
+{{- end -}}

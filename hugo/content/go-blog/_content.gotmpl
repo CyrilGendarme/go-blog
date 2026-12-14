@@ -1,0 +1,34 @@
+{{- /*
+  go-blog pages, generated in every language of the site from blog.yaml: one
+  page per category (categories: [{id, title, slug, description, image, parent, url}]).
+  URL: <blog URL>/<categoryBase>/<slug>/ (categoryBase "" by default), or url.
+  Template: layouts/blog/category.html (override it in the site).
+  Posts name their categories in front matter: blogCategories: [id, …].
+*/ -}}
+{{- $c := partial "blog/config.html" . -}}
+{{- range hugo.Sites -}}
+  {{- $lang := .Language.Lang -}}
+  {{- $sites := dict "matrix" (dict "languages" (slice $lang)) -}}
+  {{- $prefix := strings.TrimSuffix "/" .LanguagePrefix -}}
+  {{- $blogSlug := partial "blog/t.html" (dict "v" $c.slug "lang" $lang) | default $c.section -}}
+  {{- $base := partial "blog/t.html" (dict "v" $c.categoryBase "lang" $lang) -}}
+  {{- range $term := $c.categories -}}
+    {{- $id := $term.id -}}
+    {{- $slug := partial "blog/t.html" (dict "v" ($term.slug | default $id) "lang" $lang) -}}
+    {{- $url := partial "blog/t.html" (dict "v" $term.url "lang" $lang) -}}
+    {{- if not $url }}{{ $url = printf "%s/" (path.Join "/" $prefix $blogSlug $base $slug) }}{{ end -}}
+    {{- $.AddPage (dict
+        "path" $id
+        "kind" "section"
+        "type" "blog"
+        "layout" "category"
+        "url" $url
+        "title" (partial "blog/t.html" (dict "v" ($term.title | default $id) "lang" $lang))
+        "params" (dict "blogCategory" $id
+                   "description" (partial "blog/t.html" (dict "v" $term.description "lang" $lang))
+                   "image" $term.image "parent" $term.parent)
+        "build" (dict "render" "always" "list" "never" "publishResources" true)
+        "sites" $sites
+    ) -}}
+  {{- end -}}
+{{- end -}}

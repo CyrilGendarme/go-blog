@@ -1,0 +1,25 @@
+{{- /* go-blog configuration: blog.yaml (hugo.Data.blog) merged over the defaults below.
+       Use: {{ $c := partialCached "blog/config.html" "c" }}. Every text value may be a
+       string or a map per language ({fr: …, en: …}); read it with blog/t.html. */ -}}
+{{- $defaults := dict
+  "section" "blog"
+  "slug" ""
+  "title" (dict "en" "Blog" "fr" "Blog" "nl" "Blog" "de" "Blog")
+  "description" ""
+  "perPage" 9
+  "categoryBase" ""
+  "categories" slice
+  "authors" slice
+  "defaultAuthor" ""
+  "show" (dict "readingTime" true "author" true "date" true "updated" true "categories" true "tags" true
+               "share" true "related" 3 "toc" false "featuredFirst" true "image" true "prevNext" true)
+  "share" (slice "facebook" "x" "linkedin" "whatsapp" "bluesky" "email" "copy")
+  "dateFormat" ":date_long"
+  "image" (dict "width" 1200 "height" 630)
+  "head" (dict "openGraph" true "jsonLD" true "css" true "rss" true)
+  "publisher" (dict "name" site.Title "logo" "")
+  "api" (dict "requireCategory" false "requireImage" false "requireDescription" false
+              "allowShortcodes" false "defaultDraft" false "uploadsDir" "uploads/blog")
+-}}
+{{- $c := merge $defaults (hugo.Data.blog | default dict) -}}
+{{- return $c -}}

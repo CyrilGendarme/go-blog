@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{- $c := partialCached "blog/config.html" "c" }}
+<article class="blog blog-post">
+  {{ partial "blog/breadcrumbs.html" . }}
+  <header class="blog-post__header">
+    {{ partial "blog/categories.html" (dict "page" . "class" "blog-post__cats") }}
+    <h1 class="blog-post__title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="blog-post__lead">{{ . }}</p>{{ end }}
+    {{ partial "blog/post-meta.html" (dict "page" .) }}
+  </header>
+  {{ if $c.show.image }}{{ with partial "blog/image.html" . }}
+  <figure class="blog-post__image"><img src="{{ .src }}" alt="{{ $.Params.imageAlt }}" width="{{ .width }}" height="{{ .height }}" fetchpriority="high"></figure>
+  {{ end }}{{ end }}
+  {{ partial "blog/toc.html" . }}
+  <div class="blog-post__content">{{ .Content }}</div>
+  <footer class="blog-post__footer">
+    {{ partial "blog/tags.html" . }}
+    {{ partial "blog/share.html" . }}
+    {{ partial "blog/author-box.html" . }}
+    {{ partial "blog/prev-next.html" . }}
+  </footer>
+  {{ partial "blog/related.html" . }}
+</article>
+{{ end }}

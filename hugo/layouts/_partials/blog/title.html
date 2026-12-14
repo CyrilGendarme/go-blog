@@ -1,0 +1,5 @@
+{{- /* The blog's title in the current language: the section page's own title, else blog.yaml title. */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- $t := "" -}}
+{{- with . }}{{ with .File }}{{ $t = $.Title }}{{ end }}{{ end -}}
+{{- return ($t | default (partial "blog/t.html" (dict "v" $c.title))) -}}

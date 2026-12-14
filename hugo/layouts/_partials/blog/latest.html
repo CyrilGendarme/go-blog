@@ -1,0 +1,10 @@
+{{- /* Latest posts for a home page or a sidebar:
+       (partial "blog/latest.html" (dict "limit" 3 "category" "id" "title" true)) */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- $o := . | default dict -}}
+{{- with partial "blog/posts.html" (dict "category" $o.category "limit" ($o.limit | default 3)) -}}
+<section class="blog-latest">
+  {{- if ne $o.title false }}<h2 class="blog-latest__title">{{ with partial "blog/section.html" . }}<a href="{{ .RelPermalink }}">{{ T "blog_latest" }}</a>{{ else }}{{ T "blog_latest" }}{{ end }}</h2>{{ end }}
+  <div class="blog-grid blog-grid--small">{{ range . }}{{ partial "blog/post-card.html" . }}{{ end }}</div>
+</section>
+{{- end -}}

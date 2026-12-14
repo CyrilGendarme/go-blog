@@ -1,0 +1,5 @@
+body { font: 17px/1.5 system-ui, sans-serif; color: #2b2622; background: #faf7f2; margin: 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+.site-header, .site-footer { display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; }
+a { color: #8c4a2f; }
+:root { --blog-accent: #8c4a2f; }

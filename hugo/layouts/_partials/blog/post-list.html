@@ -1,0 +1,17 @@
+{{- /* A paginated grid of posts:
+       (partial "blog/post-list.html" (dict "context" . "pages" (partial "blog/posts.html" dict)))
+       "paginate" false shows them all. With blog.yaml show.featuredFirst, the newest
+       featured post leads the first page. */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- $pages := .pages -}}
+{{- if not $pages }}<p class="blog-empty">{{ T "blog_no_posts" }}</p>{{ else -}}
+{{- if ne .paginate false -}}
+  {{- $pager := .context.Paginate $pages (int ($c.perPage | default 9)) -}}
+  <div class="blog-grid">
+  {{- range $i, $p := $pager.Pages }}{{ partial "blog/post-card.html" $p }}{{ end -}}
+  </div>
+  {{ partial "blog/pagination.html" $pager }}
+{{- else -}}
+  <div class="blog-grid">{{ range $pages }}{{ partial "blog/post-card.html" . }}{{ end }}</div>
+{{- end -}}
+{{- end -}}

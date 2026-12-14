@@ -1,0 +1,13 @@
+/public/
+/resources/_gen/
+.hugo_build.lock
+*.exe
+/blog-server
+/blog-client
+.env
+*.key
+/exampleSite/public/
+/exampleSite/resources/
+/exampleSite/.hugo_build.lock
+/exampleSite/static/uploads/
+/exampleSite/api-keys/

@@ -1,0 +1,34 @@
+# go-blog example site.
+#   cd exampleSite && hugo server                       (templates only)
+#   hugo && go run ../cmd/blog-client keygen -id demo -out api-keys
+#   go run ../cmd/blog-server -site . -keys api-keys -static -addr 127.0.0.1:8090
+baseURL = "http://localhost:8090/"
+title = "Carnet Exemple"
+defaultContentLanguage = "fr"
+defaultContentLanguageInSubdir = true
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[languages.fr]
+  contentDir = "content/fr"
+  label = "Français"
+  locale = "fr-BE"
+  weight = 1
+[languages.en]
+  contentDir = "content/en"
+  label = "English"
+  locale = "en-GB"
+  weight = 2
+
+[outputs]
+  home = ["HTML", "RSS", "BlogMeta"]
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[module]
+  # paths relative to themes/ (here: the module next to this folder)
+  replacements = "github.com/CyrilGendarme/go-blog/hugo -> ../../hugo"
+  [[module.imports]]
+    path = "github.com/CyrilGendarme/go-blog/hugo"

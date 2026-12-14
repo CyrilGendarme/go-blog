@@ -1,0 +1,18 @@
+{{- /* Blog posts of the current language, newest first.
+       (partial "blog/posts.html" (dict "category" "id" "tag" "x" "author" "id" "featured" true "exclude" $page "limit" 3))
+       Every key is optional. */ -}}
+{{- $o := . | default dict -}}
+{{- $p := slice -}}
+{{- with partial "blog/section.html" . }}{{ $p = .RegularPagesRecursive }}{{ end -}}
+{{- with $o.category -}}
+  {{- $a := where $p "Params.blogCategories" "intersect" (slice .) -}}
+  {{- $b := where $p "Params.categories" "intersect" (slice .) -}}
+  {{- $p = $a | union $b -}}
+{{- end -}}
+{{- with $o.tag }}{{ $p = where $p "Params.tags" "intersect" (slice .) }}{{ end -}}
+{{- with $o.author }}{{ $p = where $p "Params.author" . }}{{ end -}}
+{{- if $o.featured }}{{ $p = where $p "Params.featured" true }}{{ end -}}
+{{- with $o.exclude }}{{ $p = $p | complement (slice .) }}{{ end -}}
+{{- $p = $p.ByDate.Reverse -}}
+{{- with $o.limit }}{{ $p = first . $p }}{{ end -}}
+{{- return $p -}}

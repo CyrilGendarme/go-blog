@@ -1,0 +1,22 @@
+{{- /* blog.json: what the Go API needs from blog.yaml (languages, categories, authors, api rules). */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+{{- $langs := slice -}}{{ $cats := slice -}}
+{{- range hugo.Sites -}}
+  {{- $b := .GetPage (printf "/%s" $c.section) -}}
+  {{- $langs = $langs | append (dict "lang" .Language.Lang "name" .Language.Label "prefix" .LanguagePrefix
+        "blogURL" (cond (ne $b nil) (cond (ne $b nil) $b.RelPermalink "") "")
+        "title" (partial "blog/t.html" (dict "v" $c.title "lang" .Language.Lang))) -}}
+{{- end -}}
+{{- range $c.categories -}}
+  {{- $id := .id }}{{ $t := dict }}{{ $u := dict -}}
+  {{- range hugo.Sites -}}
+    {{- with .GetPage (printf "/go-blog/%s" $id) -}}
+      {{- $t = merge $t (dict .Language.Lang .Title) }}{{ $u = merge $u (dict .Language.Lang .RelPermalink) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $cats = $cats | append (dict "id" $id "parent" (.parent | default "") "title" $t "url" $u) -}}
+{{- end -}}
+{{- $authors := slice }}{{ range $c.authors }}{{ $authors = $authors | append (dict "id" .id "name" (.name | default .id)) }}{{ end -}}
+{{- dict "version" 1 "section" $c.section "defaultLang" (index hugo.Sites 0).Language.Lang
+      "languages" $langs "categories" $cats "authors" $authors "defaultAuthor" $c.defaultAuthor "api" $c.api
+    | jsonify (dict "indent" "  ") -}}

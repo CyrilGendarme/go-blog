@@ -1,0 +1,14 @@
+{{- /* One post in a list. */ -}}
+{{- $c := partialCached "blog/config.html" "c" -}}
+<article class="blog-card{{ if .Params.featured }} blog-card--featured{{ end }}">
+  {{- if $c.show.image }}{{ with partial "blog/image.html" . }}
+  <a class="blog-card__media" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ .src }}" alt="" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async"></a>
+  {{- end }}{{ end }}
+  <div class="blog-card__body">
+    {{ partial "blog/categories.html" (dict "page" . "class" "blog-card__cats") }}
+    <h2 class="blog-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ partial "blog/post-meta.html" (dict "page" . "short" true) }}
+    <p class="blog-card__excerpt">{{ .Description | default .Summary | plainify | htmlUnescape | truncate 180 }}</p>
+    <a class="blog-card__more" href="{{ .RelPermalink }}">{{ T "blog_read_more" }}<span class="blog-sr"> : {{ .Title }}</span></a>
+  </div>
+</article>
