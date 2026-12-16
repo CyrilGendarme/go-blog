@@ -27,7 +27,7 @@
         "params" (dict "blogCategory" $id
                    "description" (partial "blog/t.html" (dict "v" $term.description "lang" $lang))
                    "image" $term.image "parent" $term.parent)
-        "build" (dict "render" "always" "list" "never" "publishResources" true)
+        "build" (dict "render" "always" "list" "always" "publishResources" true)
         "sites" $sites
     ) -}}
   {{- end -}}
